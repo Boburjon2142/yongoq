@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Foydalanish bo‘yicha tavsiyalar | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Tavsiyalar</span>
+        <h1>Foydalanish bo‘yicha tavsiyalar va ogohlantirishlar</h1>
+        <p>Quyidagi ko‘rsatmalar mahsulotdan mas'uliyatli foydalanishga yordam beradi.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container recommendation-grid">
+        {% for item in recommendations %}
+            <article class="card recommendation-card">
+                <h2>{{ item.title }}</h2>
+                <p>{{ item.content }}</p>
+            </article>
+        {% endfor %}
+        <article class="card recommendation-card">
+            <h2>Nojo‘ya ta'sir yuzaga kelsa</h2>
+            <p>Qizarish, achishish, toshma yoki noqulaylik kuchaysa, vositani ishlatishni to‘xtating va shifokorga murojaat qiling.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

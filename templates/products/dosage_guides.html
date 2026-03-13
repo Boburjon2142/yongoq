@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Qo‘llash miqdori | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Qo‘llash miqdori</span>
+        <h1>Kattalar va bolalar uchun umumiy tavsiyalar</h1>
+        <p>Berilgan ma'lumotlar umumiy xarakterga ega. Har qanday individual qo‘llashdan oldin mutaxassis bilan maslahatlashish tavsiya etiladi.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container dosage-layout">
+        <div>
+            <h2>Kattalar uchun</h2>
+            {% for guide in adult_guides %}
+                <article class="card dosage-card">
+                    <h3>{{ guide.title }}</h3>
+                    <p>{{ guide.description }}</p>
+                    <p><strong>Kunlik qo‘llash tavsiyasi:</strong> {{ guide.frequency }}</p>
+                    <p><strong>Izoh:</strong> {{ guide.notes }}</p>
+                    <div class="alert alert-warning">{{ guide.caution }}</div>
+                </article>
+            {% endfor %}
+        </div>
+        <div>
+            <h2>Bolalar uchun</h2>
+            {% for guide in child_guides %}
+                <article class="card dosage-card">
+                    <h3>{{ guide.title }}</h3>
+                    <p>{{ guide.description }}</p>
+                    <p><strong>Qo‘llash tezligi:</strong> {{ guide.frequency }}</p>
+                    <p><strong>Konsentratsiya eslatmasi:</strong> {{ guide.notes }}</p>
+                    <div class="alert alert-warning">{{ guide.caution }}</div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

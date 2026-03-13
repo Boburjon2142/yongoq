@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ pharmacy.name }} | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Dorixona ma'lumoti</span>
+        <h1>{{ pharmacy.name }}</h1>
+        <p>{{ pharmacy.region }}, {{ pharmacy.city }} - {{ pharmacy.address }}</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container content-grid">
+        <article class="card prose-card">
+            <h2>Aloqa</h2>
+            <p><strong>Telefon:</strong> {{ pharmacy.phone }}</p>
+            <p><strong>Manzil:</strong> {{ pharmacy.address }}</p>
+            <h2>Mahsulotlar holati</h2>
+            {% for item in pharmacy.inventory.all %}
+                <div class="inventory-row">
+                    <span>{{ item.product.name }}</span>
+                    <span class="badge {% if item.is_available %}badge-success{% else %}badge-muted{% endif %}">
+                        {% if item.is_available %}Mavjud{% else %}Mavjud emas{% endif %}
+                    </span>
+                </div>
+            {% endfor %}
+        </article>
+        <aside class="card side-info">
+            <h3>Qo‘shimcha eslatma</h3>
+            <p>Mahsulot mavjudligi real vaqtda o‘zgarishi mumkin. Borishdan oldin dorixona bilan telefon orqali aniqlashtirish tavsiya etiladi.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

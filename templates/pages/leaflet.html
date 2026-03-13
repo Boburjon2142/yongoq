@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ma'lumot varaqasi | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Ma'lumot varaqasi</span>
+        <h1>Yuklab olish va chop etish uchun qulay sahifa</h1>
+        <p>Ushbu sahifa mahsulot bo‘yicha asosiy ma'lumotlarni bir joyda taqdim etadi.</p>
+    </div>
+</section>
+<section class="section printable-sheet">
+    <div class="container">
+        <article class="card prose-card">
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.short_description }}</p>
+            <h3>Qo‘llash bo‘yicha umumiy eslatma</h3>
+            <p>{{ product.usage_notes }}</p>
+            <h3>Ehtiyot chorasi</h3>
+            <p>{{ product.precautions }}</p>
+            <h3>Saqlash</h3>
+            <p>{{ product.storage_conditions }}</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

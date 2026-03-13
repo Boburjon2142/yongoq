@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Mahsulot haqida</span>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.short_description }}</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container content-grid">
+        <article class="card prose-card">
+            <h2>Umumiy ma'lumot</h2>
+            <p>{{ product.full_description }}</p>
+            <h3>Foydali jihatlari</h3>
+            <p>{{ product.benefits }}</p>
+            <h3>Qo‘llash bo‘yicha eslatma</h3>
+            <p>{{ product.usage_notes }}</p>
+        </article>
+        <aside class="card side-info">
+            <h3>Tarkibi</h3>
+            <p>{{ product.composition }}</p>
+            <h3>Ehtiyot chorasi</h3>
+            <p>{{ product.precautions }}</p>
+            <h3>Saqlash sharoiti</h3>
+            <p>{{ product.storage_conditions }}</p>
+            <a href="{% url 'pages:product_leaflet' %}" class="button button-secondary">Ma'lumot varaqasi</a>
+        </aside>
+    </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

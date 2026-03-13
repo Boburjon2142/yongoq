@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Saqlash sharoiti | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Saqlash sharoiti</span>
+        <h1>Mahsulotni to‘g‘ri saqlash bo‘yicha tavsiyalar</h1>
+        <p>Mahsulot sifatini saqlash uchun ishlab chiqaruvchi ko‘rsatmalariga amal qilish muhim.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <article class="card prose-card">
+            <p>{{ product.storage_conditions }}</p>
+            <ul class="check-list">
+                <li>Bolalar qo‘li yetmaydigan joyda saqlang</li>
+                <li>Qadoq ochilganidan keyin holatini tekshirib turing</li>
+                <li>Harorat va yaroqlilik muddatiga e'tibor qarating</li>
+            </ul>
+        </article>
+    </div>
+</section>
+{% endblock %}

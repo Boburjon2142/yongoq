@@ -1,0 +1,43 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>{{ site_settings.site_name|default:"Yongʻoq bargi antiseptigi" }}</h3>
+            <p>{{ site_settings.footer_note|default:"Platformadagi ma'lumotlar ta'limiy xarakterga ega." }}</p>
+            <div class="contact-lines">
+                <span>{{ site_settings.address }}</span>
+                <span>{{ site_settings.phone }}</span>
+                <span>{{ site_settings.email }}</span>
+            </div>
+        </div>
+        <div>
+            <h4>Tezkor havolalar</h4>
+            <ul class="footer-links">
+                <li><a href="{% url 'pages:composition' %}">Tarkibi</a></li>
+                <li><a href="{% url 'pages:storage' %}">Saqlash sharoiti</a></li>
+                <li><a href="{% url 'pages:faq' %}">Savol-javob</a></li>
+                <li><a href="{% url 'pages:product_leaflet' %}">Ma'lumot varaqasi</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Tavsiyalar</h4>
+            <ul class="footer-links">
+                {% for item in footer_recommendations %}
+                    <li>{{ item.title }}</li>
+                {% empty %}
+                    <li>Mutaxassis bilan maslahatlashish tavsiya etiladi.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h4>Huquqiy ma'lumotlar</h4>
+            <ul class="footer-links">
+                <li><a href="{% url 'pages:privacy' %}">Maxfiylik siyosati</a></li>
+                <li><a href="{% url 'pages:terms' %}">Foydalanish shartlari</a></li>
+                <li><a href="{% url 'contact:contact' %}">Bog‘lanish</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; 2026 {{ site_settings.site_name|default:"Yongʻoq bargi antiseptigi" }}. Barcha huquqlar himoyalangan.</p>
+    </div>
+</footer>

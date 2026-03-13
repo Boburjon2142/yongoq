@@ -1,0 +1,25 @@
+<div class="pharmacy-grid">
+    {% for item in inventory %}
+        <article class="card pharmacy-card">
+            <div class="pharmacy-card-top">
+                <div>
+                    <h3><a href="{{ item.pharmacy.get_absolute_url }}">{{ item.pharmacy.name }}</a></h3>
+                    <p>{{ item.pharmacy.region }}, {{ item.pharmacy.city }}</p>
+                </div>
+                <span class="badge {% if item.is_available %}badge-success{% else %}badge-muted{% endif %}">
+                    {% if item.is_available %}Mavjud{% else %}Mavjud emas{% endif %}
+                </span>
+            </div>
+            <p>{{ item.pharmacy.address }}</p>
+            <div class="meta-row">
+                <span>{{ item.pharmacy.phone }}</span>
+                <span>{{ item.quantity_optional|default:"Hajm ko‘rsatilmagan" }}</span>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h3>Natija topilmadi</h3>
+            <p>Filtrlarni tozalab qayta urinib ko‘ring yoki bog‘lanish bo‘limi orqali ma’lumot qoldiring.</p>
+        </div>
+    {% endfor %}
+</div>

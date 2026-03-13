@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Bog‘lanish | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Bog‘lanish</span>
+        <h1>Savol va murojaatlar uchun aloqa formasi</h1>
+        <p>Mahsulot, foydalanish tavsiyalari yoki hududiy mavjudlik bo‘yicha savollaringizni yuborishingiz mumkin.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container contact-layout">
+        <form method="post" class="card contact-form">
+            {% csrf_token %}
+            {{ form.website }}
+            <div class="form-grid">
+                <label>F.I.Sh.{{ form.full_name }}</label>
+                <label>Telefon{{ form.phone }}</label>
+                <label>Email{{ form.email_optional }}</label>
+                <label>Mavzu{{ form.subject }}</label>
+                <label class="full-width">Xabar{{ form.message }}</label>
+            </div>
+            {% if form.errors %}
+                <div class="alert alert-warning">Iltimos, formadagi xatolarni tekshiring.</div>
+            {% endif %}
+            <button type="submit" class="button button-primary">Yuborish</button>
+        </form>
+        <aside class="card side-info">
+            <h2>Aloqa ma'lumotlari</h2>
+            <p><strong>Telefon:</strong> {{ site_settings.phone }}</p>
+            <p><strong>Email:</strong> {{ site_settings.email }}</p>
+            <p><strong>Manzil:</strong> {{ site_settings.address }}</p>
+            <div class="alert alert-info">Shoshilinch tibbiy holatlarda tez tibbiy yordam yoki bevosita shifokorga murojaat qiling.</div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

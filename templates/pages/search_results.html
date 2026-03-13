@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Qidiruv natijalari | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Qidiruv</span>
+        <h1>Qidiruv natijalari</h1>
+        <p>"{{ query }}" so‘rovi bo‘yicha topilgan ma'lumotlar.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container search-layout">
+        <article class="card prose-card">
+            <h2>Mahsulotlar</h2>
+            {% for product in products %}
+                <p><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></p>
+            {% empty %}
+                <p>Mahsulotlar bo‘yicha natija topilmadi.</p>
+            {% endfor %}
+            <h2>Kasalliklar</h2>
+            {% for disease in diseases %}
+                <p><a href="{{ disease.get_absolute_url }}">{{ disease.name }}</a></p>
+            {% empty %}
+                <p>Kasalliklar bo‘yicha natija topilmadi.</p>
+            {% endfor %}
+        </article>
+        <article class="card prose-card">
+            <h2>Dorixona natijalari</h2>
+            {% for item in pharmacies %}
+                <div class="inventory-row">
+                    <a href="{{ item.pharmacy.get_absolute_url }}">{{ item.pharmacy.name }}</a>
+                    <span>{{ item.pharmacy.city }}</span>
+                </div>
+            {% empty %}
+                <p>Dorixonalar bo‘yicha natija topilmadi.</p>
+            {% endfor %}
+        </article>
+    </div>
+</section>
+{% endblock %}

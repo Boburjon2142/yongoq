@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ disease.name }} | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">{{ disease.category.name }}</span>
+        <h1>{{ disease.name }}</h1>
+        <p>{{ disease.short_description }}</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container detail-layout">
+        <article class="card prose-card">
+            <h2>Belgilar</h2>
+            <p>{{ disease.symptoms }}</p>
+            <h2>Yordamchi qo‘llanilishi mumkin bo‘lgan holatlar</h2>
+            <p>{{ disease.supportive_usage }}</p>
+            <div class="alert alert-warning">
+                <strong>Eslatma:</strong> Asosiy davolashni almashtirmaydi.
+            </div>
+        </article>
+        <aside class="card side-info">
+            <h3>Ehtiyotkorlik</h3>
+            <p>{{ disease.warning_notes }}</p>
+            <h3>Qachon shifokorga murojaat qilish kerak</h3>
+            <p>{{ disease.when_to_see_doctor }}</p>
+            <a href="{% url 'contact:contact' %}" class="button button-primary">Maslahat uchun bog‘lanish</a>
+        </aside>
+    </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static common_tags %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site_settings.site_name|default:"Yongʻoq bargidan antiseptik vosita tayyorlash" }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Yongʻoq bargi asosidagi antiseptik vosita haqida ishonchli va ehtiyotkor maʼlumotlar platformasi.{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ site_settings.site_name|default:'Yongʻoq bargidan antiseptik vosita tayyorlash' }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Yordamchi antiseptik vosita, qo‘llash tavsiyalari va dorixona mavjudligi haqida ma’lumotlar.{% endblock %}">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+    {% include "partials/navbar.html" %}
+    <main>
+        {% if messages %}
+            <section class="container message-stack">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </section>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+</body>
+</html>

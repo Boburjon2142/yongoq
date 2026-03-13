@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Kasalliklar bo‘limi | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Kasalliklar</span>
+        <h1>Teri va ogʻiz bo‘shlig‘i holatlari bo‘yicha axborot</h1>
+        <p>Har bir sahifada yongʻoq bargi antiseptigi qaysi holatlarda yordamchi vosita sifatida ko‘rib chiqilishi mumkinligi ehtiyotkor uslubda bayon etilgan.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container category-stack">
+        {% for category in categories %}
+            <section class="category-block">
+                <div class="section-heading left">
+                    <span class="section-kicker">{{ category.name }}</span>
+                    <h2>{{ category.description }}</h2>
+                </div>
+                <div class="disease-grid">
+                    {% for disease in category.diseases.all %}
+                        <article class="card disease-card">
+                            <h3>{{ disease.name }}</h3>
+                            <p>{{ disease.short_description }}</p>
+                            <a href="{{ disease.get_absolute_url }}" class="button button-secondary">Batafsil</a>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

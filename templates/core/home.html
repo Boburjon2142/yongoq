@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Bosh sahifa | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="section-kicker">Sog‘liqni saqlash uchun axborot platformasi</span>
+            <h1>{{ site_settings.hero_title|default:"Yongʻoq bargi asosidagi antiseptik vosita bo‘yicha ishonchli platforma" }}</h1>
+            <p>{{ site_settings.hero_subtitle|default:"Teri va ogʻiz bo‘shlig‘i gigiyenasi uchun yordamchi vosita haqidagi mas'uliyatli va tushunarli ma'lumotlar." }}</p>
+            <div class="hero-actions">
+                {% if product %}
+                    <a href="{{ product.get_absolute_url }}" class="button button-primary">Mahsulot haqida</a>
+                {% endif %}
+                <a href="{% url 'pharmacies:list' %}" class="button button-secondary">Dorixona mavjudligi</a>
+            </div>
+            <div class="hero-trust">
+                <div><strong>Mas'uliyatli yondashuv</strong><span>Tibbiy tavsiyalar bilan uyg‘un</span></div>
+                <div><strong>Qulay qidiruv</strong><span>Hududiy dorixonalar bo‘yicha</span></div>
+                <div><strong>Ochiq ma'lumot</strong><span>Jamoatchilik uchun tushunarli tilda</span></div>
+            </div>
+        </div>
+        <aside class="hero-panel glass-card">
+            <span class="eyebrow">Qisqacha</span>
+            <h2>Yongʻoq bargining foydasi</h2>
+            <p>Yongʻoq bargi ekstrakti antiseptik va gigiyenik maqsadlarda yordamchi vosita sifatida ko‘rib chiqilishi mumkin. U asosiy davolashni almashtirmaydi.</p>
+            <ul class="check-list">
+                <li>Teri tozaligini qo‘llab-quvvatlash</li>
+                <li>Ogʻiz bo‘shlig‘i gigiyenasi uchun ehtiyotkor tavsiyalar</li>
+                <li>Mutaxassis bilan maslahatlashishga urg‘u</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-kicker">Mahsulot xususiyatlari</span>
+            <h2>Antiseptik xususiyati va yordamchi qo‘llanilishi</h2>
+            <p>Platformadagi barcha ma'lumotlar ehtiyotkor tibbiy uslubda taqdim etilgan bo‘lib, foydalanuvchini xavfsiz qaror qabul qilishga yo‘naltiradi.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="card feature-card">
+                <h3>Teri parvarishi</h3>
+                <p>Yuzaki teri gigiyenasida yordamchi vosita sifatida ko‘rib chiqilishi mumkin.</p>
+            </article>
+            <article class="card feature-card">
+                <h3>Ogʻiz bo‘shlig‘i</h3>
+                <p>Suyultirilgan holatda, mutaxassis tavsiyasi bilan chayish uchun foydalanilishi mumkin.</p>
+            </article>
+            <article class="card feature-card">
+                <h3>Xavfsizlik birinchi o‘rinda</h3>
+                <p>Allergik reaksiyalar, ko‘zga tegish va bolalarda qo‘llash bo‘yicha ogohlantirishlar alohida berilgan.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-kicker">Kasalliklar bo‘limi</span>
+            <h2>Qanday holatlarda yordamchi vosita bo‘lishi mumkin</h2>
+        </div>
+        <div class="disease-grid">
+            {% for disease in featured_diseases %}
+                <article class="card disease-card">
+                    <span class="chip">{{ disease.category.name }}</span>
+                    <h3>{{ disease.name }}</h3>
+                    <p>{{ disease.short_description }}</p>
+                    <a href="{{ disease.get_absolute_url }}" class="text-link">Batafsil o‘qish</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split-layout">
+        <div>
+            <div class="section-heading left">
+                <span class="section-kicker">Qo‘llash miqdori</span>
+                <h2>Kattalar va bolalar uchun umumiy ko‘rsatmalar</h2>
+            </div>
+            {% for guide in dosage_guides %}
+                <article class="card dosage-card">
+                    <h3>{{ guide.get_audience_type_display }}</h3>
+                    <p>{{ guide.description }}</p>
+                    <div class="meta-row">
+                        <span>{{ guide.frequency }}</span>
+                        <span>Mutaxassis nazorati muhim</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <aside class="warning-panel">
+            <h3>Muhim ogohlantirishlar</h3>
+            <ul class="warning-list">
+                {% for item in recommendations %}
+                    <li>{{ item.title }}</li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'pages:recommendations' %}" class="button button-secondary">Barcha tavsiyalar</a>
+        </aside>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-kicker">Dorixonalarda mavjudligi</span>
+            <h2>Hududlar bo‘yicha dorixona ko‘rinishi</h2>
+            <p>Quyida ba'zi dorixonalarda mavjudlik bo‘yicha qisqa ko‘rinish berilgan.</p>
+        </div>
+        {% include "partials/pharmacy_cards.html" with inventory=pharmacy_preview %}
+        <div class="section-action">
+            <a href="{% url 'pharmacies:list' %}" class="button button-primary">To‘liq ro‘yxat</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container trust-grid">
+        <div class="trust-copy">
+            <span class="section-kicker">Ishonch va ehtiyotkorlik</span>
+            <h2>Ilmiy asosga yaqin, lekin vazmin ifodalangan ma'lumotlar</h2>
+            <p>Platforma foydalanuvchini ortiqcha va'dalarsiz, ehtiyotkor va amaliy tavsiyalar bilan yo‘naltiradi. Zarurat tug‘ilganda shifokor ko‘rigiga murojaat qilish birinchi o‘rinda turadi.</p>
+        </div>
+        <div class="faq-preview card">
+            <h3>Ko‘p so‘raladigan savollar</h3>
+            {% for faq in faqs %}
+                <details class="faq-item">
+                    <summary>{{ faq.question }}</summary>
+                    <p>{{ faq.answer }}</p>
+                </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

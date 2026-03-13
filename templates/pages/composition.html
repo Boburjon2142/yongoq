@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Tarkibi | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Tarkibi</span>
+        <h1>Mahsulot tarkibi va ishlab chiqish yondashuvi</h1>
+        <p>Har bir komponent xavfsizlik va maqsadli qo‘llash talablari nuqtai nazaridan baholanishi lozim.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <article class="card prose-card">
+            <p>{{ product.composition }}</p>
+            <p>Komponentlar bo‘yicha to‘liq individual moslikni aniqlash uchun ishlab chiqaruvchi yo‘riqnomasi va mutaxassis tavsiyasi hisobga olinishi tavsiya etiladi.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

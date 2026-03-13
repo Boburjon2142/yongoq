@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Savol-javob | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Savol-javob</span>
+        <h1>Ko‘p uchraydigan savollarga javoblar</h1>
+        <p>Platforma foydalanuvchiga xavfsiz va tushunarli axborot yetkazishga qaratilgan.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container faq-full">
+        {% for faq in faqs %}
+            <details class="faq-item">
+                <summary>{{ faq.question }}</summary>
+                <p>{{ faq.answer }}</p>
+            </details>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
